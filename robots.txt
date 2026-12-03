@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dev.mytimer.in/sitemap.xml

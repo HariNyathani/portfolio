@@ -1,326 +1,121 @@
 <!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Nyathani HariHaran — Python Backend &amp; AI Engineering</title>
-  <meta name="description"
-    content="Nyathani HariHaran builds Python backend APIs and works on prompt engineering, RAG, and automated LLM evaluation at Cognizant." />
-  <link rel="canonical" href="https://harinyathani.github.io/portfolio/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://harinyathani.github.io/portfolio/" />
-  <meta property="og:title" content="Nyathani HariHaran — Python Backend &amp; AI Engineering" />
-  <meta property="og:description" content="Python backend APIs, prompt engineering, RAG, and automated LLM evaluation." />
-  <meta property="og:image" content="https://harinyathani.github.io/portfolio/assets/social-card.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Nyathani HariHaran — Python Backend &amp; AI Engineering" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#08080a" />
-  <!-- Decide the hero layout before the first paint: the reveal code renders
-       behind the name only when motion is available. -->
-  <script>
-    (function () {
-      var root = document.documentElement;
-      var motion = window.matchMedia("(prefers-reduced-motion: no-preference) and (min-height: 600px)");
-
-      root.classList.add(motion.matches ? "js-motion" : "js-static");
-      // Re-evaluate while the animation libraries are still loading. The
-      // listener is dropped once main.js owns the switch.
-      var handle = function (event) {
-        if (root.classList.contains("has-motion")) return;
-        root.classList.toggle("js-motion", event.matches);
-        root.classList.toggle("js-static", !event.matches);
-      };
-      motion.addEventListener("change", handle);
-      root.classList.add("is-booting");
-    })();
-  </script>
-  <link rel="icon"
-    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>⚡</text></svg>" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap"
-    rel="stylesheet" />
-
-  <link rel="stylesheet" href="css/style.css" />
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; script-src &#39;self&#39;; style-src &#39;self&#39;; font-src &#39;self&#39;; img-src &#39;self&#39;; connect-src &#39;none&#39;; base-uri &#39;none&#39;; object-src &#39;none&#39;; form-action &#39;none&#39;">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Nyathani HariHaran — Applied AI &amp; Python engineering</title>
+    <meta name="description" content="Engineering notes on LLM evaluation at Cognizant, Python backends and selected software projects.">
+    <link rel="canonical" href="https://dev.mytimer.in/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://dev.mytimer.in/">
+    <meta property="og:title" content="Nyathani HariHaran — Applied AI &amp; Python engineering">
+    <meta property="og:description" content="Engineering notes on LLM evaluation at Cognizant, Python backends and selected software projects.">
+    <meta property="og:image" content="https://dev.mytimer.in/assets/share-home-a65196a5584fb077.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Nyathani HariHaran — Applied AI &amp; Python engineering">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/assets/favicon-8c1974887ce8e1b3.svg" type="image/svg+xml">
+    <link rel="preload" href="/assets/instrument-serif-latin-5eb09b5ac0e28b67.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="stylesheet" href="/assets/site-38710f0fe5111a9e.css">
 </head>
-
 <body>
-
-  <!-- ======== chrome ======== -->
-  <div class="grain" aria-hidden="true"></div>
-  <div class="progress" aria-hidden="true">
-    <div class="progress__bar" id="progressBar"></div>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead">
+        <a class="site-name" href="#hero"><span class="imprint" aria-hidden="true"><i></i><i></i><i></i></span><span>Nyathani HariHaran</span></a><p class="location">Hyderabad, India</p>
+        <nav aria-label="Main navigation"><ul>
+            <li><a href="/#work">Work</a></li>
+            <li><a href="/#experience">Experience</a></li>
+            <li><a href="/#contact">Contact</a></li>
+        </ul></nav>
+    </header>
+    <main id="main" tabindex="-1">
+<section id="hero" class="cover" tabindex="-1" aria-labelledby="hero-title">
+    <div class="lede">
+      <p class="kicker hero-descriptor">Applied AI &amp; Python engineering</p>
+      <h1 id="hero-title"><span>Nyathani</span> <em>HariHaran</em></h1>
+      <p class="intro">At Cognizant, I build LLM evaluation workflows in Python. I test their judgments against human-reviewed labels.</p>
+      <div class="hero-actions"><a class="read" href="/notes/evaluation/">Read the evaluation note<span class="page-mark" aria-hidden="true"></span></a> <a class="glass-action" href="#work">Selected work</a></div>
+    </div><div class="instrument">
+    <div class="signal-field"><svg viewBox="0 0 560 460" aria-hidden="true" focusable="false"><path d="M-20 15 C90 15 120 201 246 201 S398 280 580 280 M-20 22 C90 22 120 202 246 202 S398 277 580 277 M-20 30 C90 30 120 202 246 202 S398 273 580 273 M-20 37 C90 37 120 203 246 203 S398 270 580 270 M-20 44 C90 44 120 203 246 203 S398 266 580 266 M-20 51 C90 51 120 204 246 204 S398 263 580 263 M-20 59 C90 59 120 204 246 204 S398 259 580 259 M-20 66 C90 66 120 205 246 205 S398 256 580 256 M-20 73 C90 73 120 205 246 205 S398 252 580 252 M-20 81 C90 81 120 206 246 206 S398 249 580 249 M-20 88 C90 88 120 206 246 206 S398 245 580 245 M-20 95 C90 95 120 207 246 207 S398 242 580 242 M-20 102 C90 102 120 207 246 207 S398 238 580 238 M-20 110 C90 110 120 208 246 208 S398 235 580 235 M-20 117 C90 117 120 208 246 208 S398 231 580 231 M-20 124 C90 124 120 209 246 209 S398 228 580 228 M-20 132 C90 132 120 209 246 209 S398 224 580 224 M-20 139 C90 139 120 210 246 210 S398 221 580 221 M-20 146 C90 146 120 210 246 210 S398 217 580 217 M-20 153 C90 153 120 211 246 211 S398 214 580 214 M-20 161 C90 161 120 212 246 212 S398 211 580 211 M-20 168 C90 168 120 212 246 212 S398 207 580 207 M-20 175 C90 175 120 213 246 213 S398 204 580 204 M-20 183 C90 183 120 213 246 213 S398 200 580 200 M-20 190 C90 190 120 214 246 214 S398 197 580 197 M-20 197 C90 197 120 214 246 214 S398 193 580 193 M-20 204 C90 204 120 215 246 215 S398 190 580 190 M-20 212 C90 212 120 215 246 215 S398 186 580 186 M-20 219 C90 219 120 216 246 216 S398 183 580 183 M-20 226 C90 226 120 216 246 216 S398 179 580 179 M-20 234 C90 234 120 217 246 217 S398 176 580 176 M-20 241 C90 241 120 217 246 217 S398 172 580 172 M-20 248 C90 248 120 218 246 218 S398 169 580 169 M-20 256 C90 256 120 218 246 218 S398 165 580 165 M-20 263 C90 263 120 219 246 219 S398 162 580 162 M-20 270 C90 270 120 219 246 219 S398 158 580 158 M-20 277 C90 277 120 220 246 220 S398 155 580 155 M-20 285 C90 285 120 220 246 220 S398 151 580 151 M-20 292 C90 292 120 221 246 221 S398 148 580 148 M-20 299 C90 299 120 221 246 221 S398 144 580 144 M-20 307 C90 307 120 222 246 222 S398 141 580 141 M-20 314 C90 314 120 223 246 223 S398 138 580 138 M-20 321 C90 321 120 223 246 223 S398 134 580 134 M-20 328 C90 328 120 224 246 224 S398 131 580 131 M-20 336 C90 336 120 224 246 224 S398 127 580 127 M-20 343 C90 343 120 225 246 225 S398 124 580 124 M-20 350 C90 350 120 225 246 225 S398 120 580 120 M-20 358 C90 358 120 226 246 226 S398 117 580 117 M-20 365 C90 365 120 226 246 226 S398 113 580 113 M-20 372 C90 372 120 227 246 227 S398 110 580 110 M-20 379 C90 379 120 227 246 227 S398 106 580 106 M-20 387 C90 387 120 228 246 228 S398 103 580 103 M-20 394 C90 394 120 228 246 228 S398 99 580 99 M-20 401 C90 401 120 229 246 229 S398 96 580 96 M-20 409 C90 409 120 229 246 229 S398 92 580 92 M-20 416 C90 416 120 230 246 230 S398 89 580 89 M-20 423 C90 423 120 230 246 230 S398 85 580 85 M-20 430 C90 430 120 231 246 231 S398 82 580 82 M-20 438 C90 438 120 231 246 231 S398 78 580 78 M-20 445 C90 445 120 232 246 232 S398 75 580 75" fill="none" stroke="currentColor" stroke-width="1"/></svg></div>
+    <div class="instrument-readout">
+      <p class="kicker">Cognizant / Prompt Factory</p>
+      <p class="rule-count">129</p>
+      <p class="unit">atomic rules</p>
+      <p class="proof-detail">From about 320 policy checks · roughly 60% fewer</p>
+    </div>
   </div>
-  <div class="cursor" aria-hidden="true" id="cursor"><span class="cursor__label" id="cursorLabel"></span></div>
-  <div class="cursor-dot" aria-hidden="true" id="cursorDot"></div>
-
-  <header class="header">
-    <a href="#hero" class="header__logo magnetic" aria-label="Back to top">NH<span class="accent">.</span></a>
-    <nav class="header__nav mono" aria-label="Main navigation">
-      <a href="#work" class="magnetic">work</a>
-      <a href="#experience" class="magnetic">experience</a>
-      <a href="#contact" class="magnetic">contact</a>
-    </nav>
-    <a href="mailto:harinyathani10@gmail.com" data-mail class="header__cta mono magnetic"
-      aria-label="Available for work — email me">
-      <span class="pulse-dot"></span>available for work
-    </a>
-  </header>
-
-  <main id="main" tabindex="-1">
-
-    <!-- ======== 01 / HERO ======== -->
-    <section class="hero" id="hero" tabindex="-1">
-      <div class="hero__pin">
-
-        <!-- The name comes first in reading order; the code sits behind it when animated. -->
-        <div class="hero__type">
-          <p class="hero__eyebrow mono" id="heroEyebrow">NYATHANI — SOFTWARE ENGINEER</p>
-          <h1 class="hero__name" id="heroName" aria-label="HariHaran">HARIHARAN</h1>
-          <p class="hero__sub mono" id="heroSub">python backend · prompt engineering · llm evaluation</p>
-        </div>
-
-        <div class="hero__code mono" id="heroCode">
-          <div class="codewin">
-            <div class="codewin__bar">
-              <span class="codewin__dot" aria-hidden="true"></span><span class="codewin__dot" aria-hidden="true"></span><span class="codewin__dot" aria-hidden="true"></span>
-              <span class="codewin__title">dsabot.in — architecture sketch</span>
-            </div>
-            <pre class="codewin__body"><code><span class="code-line"><span class="k">async def</span> <span class="f">log_practice</span>(user, text):</span>
-<span class="code-line">    <span class="c"># Parse free text with regex + RapidFuzz</span></span>
-<span class="code-line">    entry = <span class="f">parse</span>(text)</span>
-<span class="code-line">    log = <span class="k">await</span> <span class="f">resolve</span>(entry)</span>
-<span class="code-line">    <span class="k">await</span> postgres.<span class="f">save</span>(user, log)</span>
-<span class="code-line"></span>
-<span class="code-line"><span class="c"># Separate workflows, not part of each log:</span></span>
-<span class="code-line"><span class="t">catalogs</span> = leetcode_graphql + codeforces_rest</span>
-<span class="code-line"><span class="t">reviews</span> = spaced_repetition + timezone_reminders</span>
-<span class="code-line"><span class="t">weekly_insights</span> = optional_gemini</span></code></pre>
-          </div>
-        </div>
-
-        <div class="hero__hint mono" id="heroHint" aria-hidden="true">
-          <span>scroll to open</span>
-          <span class="hero__hint-line"></span>
-        </div>
-
-        <div class="hero__corner mono" id="heroCornerL">HYD, IN<br />17.38°N 78.48°E</div>
-        <div class="hero__corner hero__corner--r mono" id="heroCornerR">EST. 2024<br />B.TECH CS</div>
-      </div>
-    </section>
-
-    <!-- ======== 02 / STATEMENT ======== -->
-    <section class="statement" id="statement">
-      <div class="statement__pin">
-        <h2 class="statement__label mono">01 — WHO I AM</h2>
-        <p class="statement__text" id="statementText">I build software that solves real problems. From a
-          <em>cross-platform DSA accountability platform</em> spanning web, Android, and Discord to AI-powered evaluation
-          workflows at Cognizant, my work combines <em>Python backend engineering</em>, <em>prompt engineering, RAG, and LLM automation</em>.
-          I focus on building practical applications, connecting systems, and turning complex workflows into reliable software.</p>
-      </div>
-    </section>
-
-    <!-- ======== 03 / PROJECT 1 — DSA PLATFORM ======== -->
-    <section class="proj1" id="work" tabindex="-1">
-      <div class="proj1__pin">
-        <p class="section-label mono"><span class="accent">02</span> — SELECTED WORK / 01</p>
-
-        <div class="glass-card" id="dsaCard">
-          <div class="glass-card__head">
-            <div>
-              <h2 class="glass-card__title">DSA Accountability<br />Platform</h2>
-              <p class="glass-card__sub mono">Web · Android · Discord Bot — <a class="accent-link magnetic"
-                  href="https://dsabot.in" target="_blank" rel="noopener">dsabot.in</a></p>
-            </div>
-            <span class="glass-card__year mono">2026</span>
-          </div>
-
-          <div class="heatmap" id="heatmap" aria-hidden="true"></div>
-          <p class="heatmap__caption mono">Illustrative heatmap · Eligible LeetCode logs feed the spaced-repetition queue.</p>
-
-          <div class="tags" id="dsaTags">
-            <span class="tag mono">Python</span>
-            <span class="tag mono">FastAPI</span>
-            <span class="tag mono">React</span>
-            <span class="tag mono">Flutter</span>
-            <span class="tag mono">PostgreSQL / Supabase</span>
-            <span class="tag mono">Discord.py</span>
-          </div>
-
-          <div class="metrics" id="dsaMetrics">
-            <div class="metric">
-              <span class="metric__num"><span data-count="3">3</span></span>
-              <span class="metric__cap mono">shared logging clients</span>
-            </div>
-            <div class="metric">
-              <span class="metric__num"><span data-count="2">2</span></span>
-              <span class="metric__cap mono">problem catalog APIs</span>
-            </div>
-            <div class="metric">
-              <span class="metric__num">Weekly</span>
-              <span class="metric__cap mono">optional Gemini insights</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======== 04 / PROJECT 2 — EPUB READER ======== -->
-    <section class="proj2">
-      <div class="proj2__pin">
-        <p class="section-label mono"><span class="accent">03</span> — SELECTED WORK / 02</p>
-
-        <div class="proj2__stage">
-          <!-- phase A: the ring -->
-          <div class="ring-wrap" id="ringWrap" aria-hidden="true">
-            <svg class="ring" viewBox="0 0 300 300">
-              <circle class="ring__track" cx="150" cy="150" r="130" />
-              <circle class="ring__fill" id="ringFill" cx="150" cy="150" r="130" />
-            </svg>
-            <div class="ring__center">
-              <span class="ring__pct mono" id="ringPct">00%</span>
-              <span class="ring__cap mono">reading progress</span>
-            </div>
-          </div>
-
-          <!-- phase B: the terminal -->
-          <div class="term" id="term">
-            <div class="term__bar mono">
-              <span class="codewin__dot"></span><span class="codewin__dot"></span><span class="codewin__dot"></span>
-              <span class="codewin__title">librea — project outline</span>
-            </div>
-            <div class="term__body mono">
-              <p class="term__line"><span class="accent">$</span> cat architecture.txt</p>
-              <p class="term__line">├─ frontend: Next.js · TypeScript</p>
-              <p class="term__line">├─ accounts &amp; progress: Supabase</p>
-              <p class="term__line">├─ authenticated EPUB streaming: Cloudflare R2</p>
-              <p class="term__line">└─ offline reading: IndexedDB</p>
-              <h2 class="term__title">Librea<span class="accent">.</span></h2>
-              <p class="term__sub mono">An installable EPUB reader with an approval-gated library, offline reading, and synced
-                reading progress. <a class="accent-link magnetic" href="https://github.com/HariNyathani/EBook-Reader"
-                  target="_blank" rel="noopener">View source on GitHub</a></p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======== 05 / EXPERIENCE ======== -->
-    <section class="exp" id="experience" tabindex="-1">
-      <h2 class="section-label mono exp__label"><span class="accent">04</span> — EXPERIENCE</h2>
-
-      <div class="exp__rail">
-        <div class="exp__line">
-          <div class="exp__line-fill" id="expLineFill"></div>
-        </div>
-        <div class="exp__node" id="expNode"></div>
-
-        <article class="exp-card" data-exp>
-          <p class="exp-card__date mono">July 2025 – Present</p>
-          <h3 class="exp-card__role">Prompt Engineer – Prompt Factory</h3>
-          <p class="exp-card__org mono accent">Cognizant · Hyderabad, India</p>
-          <ul class="exp-card__list">
-            <li>Built reusable components for the Prompt Factory auto-rater: policy-rule routing, <strong>RAG for policy
-                context</strong>, and schema-defined JSON outputs for human review.</li>
-            <li>Consolidated about <strong>320 policy checks into 129 atomic rules</strong> (roughly 60% fewer). Wrote
-              few-shot prompts with explicit flag/no-flag criteria for shared and workflow-specific rules.</li>
-            <li>Automated concurrent LLM batch evaluation in Python. Reached <strong>99% accuracy on selected categories</strong>
-              against human-reviewed labels and refined prompts using per-rule error analysis.</li>
-            <li>Integrated multimodal Gemini into an auto-rater that evaluated <strong>50,000+ assets across 12+ workflows</strong>,
-              reducing manual review time. For YouTube ads, it compared original and enhanced video to flag clipped text,
-              audio cuts, and blur.</li>
-          </ul>
-        </article>
-
-        <article class="exp-card exp-card--right" data-exp>
-          <p class="exp-card__date mono">MAY 2024 — AUG 2024</p>
-          <h3 class="exp-card__role">Full Stack Development Intern</h3>
-          <p class="exp-card__org mono accent">Teachnook · Hyderabad</p>
-          <ul class="exp-card__list">
-            <li>Built and deployed full-stack apps with <strong>Node.js, Express.js &amp; MongoDB</strong>, with REST APIs,
-              JWT authentication, and responsive interfaces.</li>
-          </ul>
-        </article>
-
-        <article class="exp-card" data-exp>
-          <p class="exp-card__date mono">2020 — 2024</p>
-          <h3 class="exp-card__role">B.Tech, Computer Science</h3>
-          <p class="exp-card__org mono accent">Kakatiya Institute of Technology and Science · Warangal</p>
-          <ul class="exp-card__list">
-            <li>Fundamentals in DSA, OOP, DBMS &amp; systems — <strong>150+ problems</strong> solved via Striver's A2Z
-              sheet.</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <!-- ======== 06 / SKILLS MARQUEE ======== -->
-    <section class="skills" aria-label="Technical skills">
-      <div class="skills__row" id="marqueeA">
-        <span class="skills__item">Python</span><span class="skills__sep">✦</span>
-        <span class="skills__item">FastAPI</span><span class="skills__sep">✦</span>
-        <span class="skills__item">React</span><span class="skills__sep">✦</span>
-        <span class="skills__item">Flutter</span><span class="skills__sep">✦</span>
-        <span class="skills__item">PostgreSQL</span><span class="skills__sep">✦</span>
-        <span class="skills__item">GraphQL</span><span class="skills__sep">✦</span>
-        <span class="skills__item">Gemini</span><span class="skills__sep">✦</span>
-        <span class="skills__item">SQL</span><span class="skills__sep">✦</span>
-      </div>
-      <div class="skills__row skills__row--alt" id="marqueeB">
-        <span class="skills__item">REST APIs</span><span class="skills__sep">✦</span>
-        <span class="skills__item">JWT Auth</span><span class="skills__sep">✦</span>
-        <span class="skills__item">LLM Evaluation</span><span class="skills__sep">✦</span>
-        <span class="skills__item">Discord.py</span><span class="skills__sep">✦</span>
-        <span class="skills__item">Structured Outputs</span><span class="skills__sep">✦</span>
-        <span class="skills__item">MongoDB</span><span class="skills__sep">✦</span>
-        <span class="skills__item">RAG</span><span class="skills__sep">✦</span>
-        <span class="skills__item">Prompt Engineering</span><span class="skills__sep">✦</span>
-      </div>
-    </section>
-
-    <!-- ======== 07 / CONTACT ======== -->
-    <section class="contact" id="contact" tabindex="-1">
-      <p class="section-label mono"><span class="accent">05</span> — NEXT</p>
-
-      <a href="mailto:harinyathani10@gmail.com" class="contact__big magnetic" id="contactBig" data-mail
-        aria-label="Let's build — email me">
-        <span class="contact__line1">LET'S</span>
-        <span class="contact__line2">BUILD<span class="accent">.</span></span>
-        <span class="contact__underline" id="contactUnderline"></span>
-      </a>
-
-      <div class="contact__links mono" id="contactLinks">
-        <a class="contact__link magnetic" data-mail href="mailto:harinyathani10@gmail.com">harinyathani10@gmail.com<span
-            class="contact__arrow">↗</span></a>
-        <button class="contact__link magnetic" type="button" data-copy-email="harinyathani10@gmail.com"
-          aria-label="Copy email address harinyathani10@gmail.com">
-          <span data-copy-label>copy email</span><span class="contact__arrow" aria-hidden="true">⧉</span></button>
-        <a class="contact__link magnetic" href="tel:+916****8882">+91 63011 08882<span
-            class="contact__arrow">↗</span></a>
-        <a class="contact__link magnetic" href="https://github.com/HariNyathani" target="_blank"
-          rel="noopener">github/HariNyathani<span class="contact__arrow">↗</span></a>
-        <a class="contact__link magnetic" href="https://www.linkedin.com/in/hari-haran-nyathani-867959301/"
-          target="_blank" rel="noopener">linkedin/hari-haran-nyathani<span class="contact__arrow">↗</span></a>
-      </div>
-
-      <footer class="footer mono">
-        <span>© 2026 Nyathani HariHaran</span>
-        <span>Hyderabad, India</span>
-        <span>Built with HTML, CSS &amp; GSAP<span class="accent"> ⚡</span></span>
-      </footer>
-    </section>
-
-  </main>
-
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
-  <script src="js/main.js"></script>
+  </section>
+  <div class="results">
+    <div><p class="kicker">Evaluation accuracy</p><strong>99%</strong>
+      <p>On selected categories against human-reviewed labels.</p></div>
+    <div><p class="kicker">Operational scope</p><strong>50,000+</strong>
+      <p>Assets evaluated by the multimodal Gemini auto-rater across 12+ workflows.</p></div>
+  </div>
+  <section id="work" tabindex="-1"><div class="section-head"><h2>Selected <em>work.</em></h2><span class="meta">Software projects</span></div>
+    <article class="project-entry project-aurora">
+    <div class="project-meta"><p class="kicker">Agentic AI &amp; LLM Application Engineering</p><p class="meta">2026</p></div>
+    <div class="work-row"><div class="project-copy">
+      <h3><a href="/work/aurora/">Aurora</a></h3>
+      <p>Aurora adapts HAPI’s Android client for a self-hosted Pi agent. I added local drafts, first-message recovery and native model verification before delivery.</p>
+      <p class="project-note">Open-source · Personal release accepted</p><p class="project-credit">Independently maintained derivative of HAPI (AGPL-3.0-only).</p>
+      <ul role="list" class="project-stack"><li>Kotlin</li><li>Jetpack Compose</li><li>TypeScript</li><li>Bun</li><li>SQLite</li><li>Pi RPC</li><li>REST/SSE</li><li>Cloudflare Access</li></ul>
+      <div class="artifact-action"><a href="/work/aurora/#architecture">View architecture</a> <a href="https://github.com/HariNyathani/aurora-assistant">View source</a></div>
+    </div><figure class="path-plate"><figcaption>Conceptual architecture</figcaption><ol><li><strong>Android</strong><span>Phone / tablet</span></li><li><strong>Hub</strong><span>Shared state</span></li><li><strong>Runner</strong><span>Pi runtime</span></li></ol></figure></div>
+    <details class="foldout"><summary>Inspect the system path<span class="foldout-marker" aria-hidden="true"></span></summary>
+    <div class="foldout-clip"><div class="foldout-body"><p>Authenticated clients share Hub state. The Runner connects to Pi, which can use external models and optional tools.</p></div></div>
+  </details>
+  </article><article class="project-entry project-dsa">
+    <div class="project-meta"><p class="kicker">Python backend</p><p class="meta">2026</p></div>
+    <div class="work-row"><div class="project-copy">
+      <h3><a href="/work/dsa/">DSA Accountability Platform</a></h3>
+      <p>A shared practice logging platform for programming problems.</p>
+      
+      <ul role="list" class="project-stack"><li>Python</li><li>FastAPI</li><li>React</li><li>Flutter</li><li>PostgreSQL</li><li>Supabase</li><li>Discord.py</li></ul>
+      <div class="artifact-action"><a href="/work/dsa/#logging">View architecture</a> <a href="https://dsabot.in/">Open dashboard</a></div>
+    </div><figure class="path-plate"><figcaption>Conceptual architecture</figcaption><ol><li><strong>Clients</strong><span>Web / Android / Discord</span></li><li><strong>Resolution</strong><span>Parse and match</span></li><li><strong>Persistence</strong><span>FastAPI / PostgreSQL</span></li></ol></figure></div>
+    <details class="foldout"><summary>Inspect the DSA logging path<span class="foldout-marker" aria-hidden="true"></span></summary>
+    <div class="foldout-clip"><div class="foldout-body"><p>Three clients share one logging path.</p>
+<ol class="stages">
+    <li><strong>Input</strong> Web, Android, or Discord bot</li>
+    <li><strong>Resolve</strong> Parse a practice log and match the problem</li>
+    <li><strong>Store</strong> A shared Python backend and PostgreSQL</li>
+</ol></div></div>
+  </details>
+  </article>
+  </section>
+  <section id="experience" class="text-section" tabindex="-1"><h2>Experience</h2><div class="text-column">
+    <article class="entry">
+    <h3>Prompt Engineer – Prompt Factory · Cognizant</h3>
+    <p class="meta"><time datetime="2025-07">July 2025</time> – Present · Hyderabad, India</p>
+    <ul role="list" class="entry-details"><li>Built reusable Prompt Factory auto-rater components for policy-rule routing, retrieval-augmented policy context and schema-defined JSON outputs for human review.</li><li>Wrote few-shot prompts with explicit flag/no-flag criteria for shared and workflow-specific rules.</li><li>Automated concurrent LLM batch evaluation in Python and refined prompts using per-rule error analysis.</li><li>Integrated multimodal Gemini into the auto-rater, which reduced manual review time.</li><li>For YouTube ads, the auto-rater compared original and enhanced video to flag clipped text, audio cuts and blur.</li></ul>
+    <ul role="list" class="claim-list"><li>Consolidated about 320 policy checks into 129 atomic rules (roughly 60% fewer).</li><li>Reached 99% accuracy on selected categories against human-reviewed labels.</li><li>The multimodal Gemini auto-rater evaluated 50,000+ assets across 12+ workflows.</li></ul>
+    <p class="line-action"><a href="/notes/evaluation/">Evaluation method and scope</a></p>
+</article><article class="entry">
+    <h3>Full Stack Development Intern · Teachnook</h3>
+    <p class="meta"><time datetime="2024-05">May 2024</time> – <time datetime="2024-08">August 2024</time> · Hyderabad</p>
+    <ul role="list" class="entry-details"><li>Built and deployed full-stack applications with Node.js, Express.js and MongoDB, with REST APIs, JWT authentication and responsive interfaces.</li></ul>
+    
+    
+</article></div></section>
+  <section id="education" class="text-section"><h2>Education</h2><div class="text-column">
+    <article class="entry">
+    <h3>B.Tech, Computer Science · Kakatiya Institute of Technology and Science</h3>
+    <p class="meta"><time datetime="2020">2020</time> – <time datetime="2024">2024</time> · Warangal</p>
+    <ul role="list" class="entry-details"><li>Fundamentals in DSA, OOP, DBMS and systems.</li></ul>
+    <ul role="list" class="claim-list"><li>Solved 150+ problems via Striver’s A2Z sheet.</li></ul>
+    
+</article></div></section>
+  <section id="skills" class="text-section"><h2>Technical <em>skills.</em></h2><div class="skill-groups">
+    <div><h3>Evaluation</h3><ul role="list"><li>Gemini</li><li>LLM Evaluation</li><li>Structured Outputs</li><li>RAG</li><li>Prompt Engineering</li></ul></div><div><h3>Backend and data</h3><ul role="list"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>GraphQL</li><li>SQL</li><li>REST APIs</li><li>JWT Auth</li><li>MongoDB</li></ul></div><div><h3>Clients and integrations</h3><ul role="list"><li>React</li><li>Flutter</li><li>Discord.py</li></ul></div></div></section>
+  <section id="contact" class="contact-section" tabindex="-1"><p class="kicker">Contact</p><h2><a class="contact-title" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=harinyathani10%40gmail.com">Let’s build<br><em>something useful.</em><span class="contact-sr"> — compose in Gmail</span></a></h2>
+    <p class="interests">Generative AI Engineer · LLM Application Engineer · Applied AI Engineer · AI Engineer · Python Backend Engineer</p><div class="contact">
+    <p class="email"><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=harinyathani10%40gmail.com">harinyathani10@gmail.com</a></p><ul role="list" class="social"><li><a href="https://github.com/HariNyathani">GitHub</a></li><li><a href="https://www.linkedin.com/in/hari-haran-nyathani-867959301/">LinkedIn</a></li></ul></div>
+  </section>
+    </main>
+    <footer class="colophon"><a href="/">Nyathani HariHaran</a><span class="meta">Applied AI &amp; Python engineering</span></footer>
+    <script type="module" src="/assets/home-9fe8a7708944e776.js"></script>
 </body>
-
 </html>

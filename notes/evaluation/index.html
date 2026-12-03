@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; script-src &#39;self&#39;; style-src &#39;self&#39;; font-src &#39;self&#39;; img-src &#39;self&#39;; connect-src &#39;none&#39;; base-uri &#39;none&#39;; object-src &#39;none&#39;; form-action &#39;none&#39;">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Evaluating the evaluator — Nyathani HariHaran</title>
+    <meta name="description" content="An engineering note on policy rules, structured judgments and evaluation against human-reviewed labels.">
+    <link rel="canonical" href="https://dev.mytimer.in/notes/evaluation/">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://dev.mytimer.in/notes/evaluation/">
+    <meta property="og:title" content="Evaluating the evaluator — Nyathani HariHaran">
+    <meta property="og:description" content="An engineering note on policy rules, structured judgments and evaluation against human-reviewed labels.">
+    <meta property="og:image" content="https://dev.mytimer.in/assets/share-evaluation-note-38301d18ec8e7625.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Evaluating the evaluator — Nyathani HariHaran">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/assets/favicon-8c1974887ce8e1b3.svg" type="image/svg+xml">
+    <link rel="preload" href="/assets/instrument-serif-latin-5eb09b5ac0e28b67.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="stylesheet" href="/assets/site-38710f0fe5111a9e.css">
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead">
+        <a class="site-name" href="/"><span class="imprint" aria-hidden="true"><i></i><i></i><i></i></span><span>Nyathani HariHaran</span></a><p class="location">Hyderabad, India</p>
+        <nav aria-label="Main navigation"><ul>
+            <li><a href="/#work">Work</a></li>
+            <li><a href="/#experience">Experience</a></li>
+            <li><a href="/#contact">Contact</a></li>
+        </ul></nav>
+    </header>
+    <main id="main" tabindex="-1">
+<article class="study study-cognizant">
+    <div class="study-intro">
+    <header class="article-mast">
+        <p class="kicker"><span class="dash" aria-hidden="true"></span>Engineering note · Cognizant</p>
+        <h1><span class="title-word">Evalu<wbr>ating</span> the <span class="title-word">evalu<wbr>ator.</span></h1>
+        <p class="dek">A model’s judgment is useful when a reviewer can trace the applicable rule and check the result.</p>
+        <p class="meta byline">Prompt Engineer – Prompt Factory · Cognizant · <time datetime="2025-07">July 2025</time> – Present · Hyderabad, India</p>
+    </header>
+        <nav class="article-contents" aria-label="In this article">
+            <p class="contents-label">In this article</p>
+            <ul role="list"><li><a href="#rules">The rules</a></li><li><a href="#labels">The comparison</a></li><li><a href="#scope">Scope of the evidence</a></li></ul>
+        </nav>
+    </div>
+    <div class="article-grid">
+        <div class="prose">
+            <section id="rules" tabindex="-1">
+        <h2>From checks to rules</h2>
+        <p>Route applicable rules, retrieve policy context and return structured judgments.</p>
+        <ul role="list" class="claim-list"><li>Consolidated about 320 policy checks into 129 atomic rules (roughly 60% fewer).</li></ul>
+        
+    </section>
+<section id="labels" tabindex="-1">
+        <h2>Compare with human labels</h2>
+        <p>Use per-rule error analysis to refine prompts.</p>
+        <ul role="list" class="claim-list"><li>Reached 99% accuracy on selected categories against human-reviewed labels.</li></ul>
+        
+    </section>
+<section id="scope" tabindex="-1">
+        <h2>Scope of the evidence</h2>
+        <p>Separate the reported comparison outcome from the scope of the auto-rater.</p>
+        <ul role="list" class="claim-list"><li>The multimodal Gemini auto-rater evaluated 50,000+ assets across 12+ workflows.</li></ul>
+        
+    </section>
+            <section><h2>Implementation details</h2><ul role="list"><li>Built reusable Prompt Factory auto-rater components for policy-rule routing, retrieval-augmented policy context and schema-defined JSON outputs for human review.</li><li>Wrote few-shot prompts with explicit flag/no-flag criteria for shared and workflow-specific rules.</li><li>Automated concurrent LLM batch evaluation in Python and refined prompts using per-rule error analysis.</li><li>Integrated multimodal Gemini into the auto-rater, which reduced manual review time.</li><li>For YouTube ads, the auto-rater compared original and enhanced video to flag clipped text, audio cuts and blur.</li></ul>
+                <figure class="diagram" data-figure="evaluation-method">
+    <figcaption>How a model judgment is checked</figcaption>
+    <svg class="technical-art" data-svg-prefix="evaluation-method" viewBox="0 0 320 318" aria-hidden="true" focusable="false" font-family="Arial, sans-serif" font-size="16"><defs><marker id="evaluation-method-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L7 4 1 7" fill="none" stroke="#dedede" stroke-width="1.25"/></marker></defs><rect width="320" height="318" fill="none"/><rect x="66" y="14" width="188" height="36" rx="4" fill="#222222" stroke="#dedede"/><text x="160" y="37" fill="#dedede" text-anchor="middle" font-weight="400"><tspan x="160" dy="0">Route the policy rule</tspan></text><path d="M160 50V66" fill="none" stroke="#dedede" stroke-width="1.25" marker-end="url(#evaluation-method-arrow)"/><rect x="66" y="69" width="188" height="36" rx="4" fill="#222222" stroke="#dedede"/><text x="160" y="92" fill="#dedede" text-anchor="middle" font-weight="400"><tspan x="160" dy="0">Retrieve policy context</tspan></text><path d="M160 105V113H84V121" fill="none" stroke="#dedede" stroke-width="1.25" marker-end="url(#evaluation-method-arrow)"/><rect x="14" y="124" width="139" height="53" rx="4" fill="#222222" stroke="#dedede"/><text x="83.5" y="147" fill="#dedede" text-anchor="middle" font-weight="400"><tspan x="83.5" dy="0">Model evaluation</tspan><tspan x="83.5" dy="17">Rule + context</tspan></text><rect x="167" y="124" width="139" height="53" rx="4" fill="#222222" stroke="#dedede"/><text x="236.5" y="147" fill="#dedede" text-anchor="middle" font-weight="400"><tspan x="236.5" dy="0">Human-reviewed</tspan><tspan x="236.5" dy="17">labels</tspan></text><path d="M84 177V192M236 177V192" fill="none" stroke="#dedede" stroke-width="1.25"/><path d="M84 227V240H154V252" fill="none" stroke="#dedede" stroke-width="1.25" marker-end="url(#evaluation-method-arrow)"/><path d="M236 227V240H166V252" fill="none" stroke="#dedede" stroke-width="1.25" marker-end="url(#evaluation-method-arrow)"/><text x="84" y="206" fill="#bfbfbf" text-anchor="middle" font-weight="400"><tspan x="84" dy="0">Structured</tspan><tspan x="84" dy="17">judgments</tspan></text><text x="236" y="206" fill="#bfbfbf" text-anchor="middle" font-weight="400"><tspan x="236" dy="0">Comparison</tspan><tspan x="236" dy="17">basis</tspan></text><rect x="26" y="255" width="268" height="47" rx="4" fill="#222222" stroke="#ffffff"/><text x="160" y="283.5" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="160" dy="0">Compare judgments with labels</tspan></text></svg>
+    <ol><li>Route the applicable policy rule and retrieve its relevant context.</li><li>Use the rule and context in model evaluation to produce a structured judgment for review.</li><li>Compare the judgment with human-reviewed labels and use per-rule errors to refine the prompts.</li></ol>
+</figure></section>
+            <section class="limits"><h2>Evidence boundaries</h2><ul role="list"><li>The public account gives no sample size, category breakdown or quantified time saving.</li><li>The asset count describes the scope of the auto-rater. The published account gives no volume measurement period.</li><li>The conceptual print illustrates the method. The work is described in the author’s public account.</li></ul></section>
+            <div class="article-actions">
+                
+                
+                
+                <a class="read" href="/#work">Explore selected work<span class="page-mark" aria-hidden="true"></span></a>
+            </div>
+        </div>
+    </div>
+</article>
+    </main>
+    <footer class="colophon"><a href="/">Nyathani HariHaran</a><span class="meta">Applied AI &amp; Python engineering</span></footer>
+    <script type="module" src="/assets/home-9fe8a7708944e776.js"></script>
+</body>
+</html>

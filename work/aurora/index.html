@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; script-src &#39;self&#39;; style-src &#39;self&#39;; font-src &#39;self&#39;; img-src &#39;self&#39;; connect-src &#39;none&#39;; base-uri &#39;none&#39;; object-src &#39;none&#39;; form-action &#39;none&#39;">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Aurora — Nyathani HariHaran</title>
+    <meta name="description" content="An Android case study on first-message recovery, verified Pi model settings and authenticated access to a self-hosted agent.">
+    <link rel="canonical" href="https://dev.mytimer.in/work/aurora/">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://dev.mytimer.in/work/aurora/">
+    <meta property="og:title" content="Aurora — Nyathani HariHaran">
+    <meta property="og:description" content="An Android case study on first-message recovery, verified Pi model settings and authenticated access to a self-hosted agent.">
+    <meta property="og:image" content="https://dev.mytimer.in/assets/share-aurora-page-a8164a12c97acd59.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Aurora — Nyathani HariHaran">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/assets/favicon-8c1974887ce8e1b3.svg" type="image/svg+xml">
+    <link rel="preload" href="/assets/instrument-serif-latin-5eb09b5ac0e28b67.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="stylesheet" href="/assets/site-38710f0fe5111a9e.css">
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead">
+        <a class="site-name" href="/"><span class="imprint" aria-hidden="true"><i></i><i></i><i></i></span><span>Nyathani HariHaran</span></a><p class="location">Hyderabad, India</p>
+        <nav aria-label="Main navigation"><ul>
+            <li><a href="/#work">Work</a></li>
+            <li><a href="/#experience">Experience</a></li>
+            <li><a href="/#contact">Contact</a></li>
+        </ul></nav>
+    </header>
+    <main id="main" tabindex="-1">
+<article class="study study-aurora">
+    <div class="study-intro">
+    <header class="article-mast">
+        <p class="kicker"><span class="dash" aria-hidden="true"></span>Case study · 2026</p>
+        <h1>Aurora</h1>
+        <p class="dek">I extended HAPI’s Android client for a self-hosted Pi agent, focusing on first-message recovery, model configuration verified against the runtime, and remote access from phone and tablet.</p>
+        
+    </header>
+        <nav class="article-contents" aria-label="In this article">
+            <p class="contents-label">In this article</p>
+            <ul role="list"><li><a href="#architecture">System architecture</a></li><li><a href="#first-message-recovery">First-message recovery</a></li><li><a href="#model-configuration">Model configuration</a></li><li><a href="#remote-access">Remote access and trust</a></li><li><a href="#verification">Interface and verification</a></li><li><a href="#attribution">Attribution and availability</a></li></ul>
+        </nav>
+    </div>
+    <div class="article-grid">
+        <div class="prose">
+            <section id="architecture" tabindex="-1">
+        <h2>System architecture</h2>
+        <p>Aurora uses the inherited HAPI Hub, Runner, wire protocols and client foundations. Android sends authenticated HTTPS REST requests to the Hub and receives live updates over server-sent events (SSE). An optional inherited web client uses the same Hub.</p>
+<p>The Bun and Hono Hub stores conversations in SQLite, manages attachments and exchanges operations and execution updates with a registered Runner over Socket.IO/RPC. The Runner connects to the separately installed Pi runtime over JSON-line RPC. Pi calls the selected model provider and can invoke optional tools. Paired clients can reopen shared conversation history from the Hub.</p>
+        <figure class="diagram" data-figure="aurora-architecture">
+    <figcaption>Authenticated clients share Hub state. The Runner connects to Pi, which can use external models and optional tools.</figcaption>
+    <svg class="technical-art" data-svg-prefix="aurora-architecture" viewBox="0 0 320 560" aria-hidden="true" focusable="false" font-family="Arial, sans-serif" font-size="16"><defs><marker id="aurora-architecture-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L7 4 1 7" fill="none" stroke="#dedede" stroke-width="1.25"/></marker><marker id="aurora-architecture-arrow-back" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M7 1L1 4 7 7" fill="none" stroke="#dedede" stroke-width="1.25"/></marker></defs><rect width="320" height="560" fill="none"/><rect x="14" y="14" width="143" height="65" rx="4" fill="#222222" stroke="#dedede"/><text x="85.5" y="34.5" fill="#dedede" text-anchor="middle" font-weight="400" font-size="15"><tspan x="85.5" dy="0">Android phone /</tspan><tspan x="85.5" dy="17">tablet</tspan><tspan x="85.5" dy="17">Derivative workflows</tspan></text><rect x="169" y="14" width="137" height="65" rx="4" fill="#222222" stroke="#dedede" stroke-dasharray="5 3"/><text x="237.5" y="43" fill="#dedede" text-anchor="middle" font-weight="400" font-size="15"><tspan x="237.5" dy="0">Web client</tspan><tspan x="237.5" dy="17">Inherited · optional</tspan></text><path d="M85 79V90H237V79" fill="none" stroke="#dedede" stroke-width="1.25"/><text x="195" y="108" fill="#bfbfbf" text-anchor="middle" font-weight="400"><tspan x="195" dy="0">Both ingress routes:</tspan></text><text x="195" y="125" fill="#bfbfbf" text-anchor="middle" font-weight="400" font-size="15"><tspan x="195" dy="0">REST → Hub · SSE → clients</tspan></text><path d="M90 90V136" fill="none" stroke="#dedede" stroke-width="1.25" marker-end="url(#aurora-architecture-arrow)" marker-start="url(#aurora-architecture-arrow-back)"/><rect x="24" y="136" width="132" height="56" rx="4" fill="#222222" stroke="#dedede" stroke-dasharray="5 3"/><text x="90" y="160.5" fill="#dedede" text-anchor="middle" font-weight="400" font-size="15"><tspan x="90" dy="0">Cloudflare Access</tspan><tspan x="90" dy="17">Optional ingress</tspan></text><path d="M90 192V240H107" fill="none" stroke="#dedede" stroke-width="1.25" stroke-dasharray="4 3" marker-end="url(#aurora-architecture-arrow)" marker-start="url(#aurora-architecture-arrow-back)"/><path d="M237 90V96H300V240H107V247" fill="none" stroke="#dedede" stroke-width="1.25" marker-end="url(#aurora-architecture-arrow)" marker-start="url(#aurora-architecture-arrow-back)"/><circle cx="107" cy="240" r="2.5" fill="#dedede"/><text x="294" y="160" fill="#dedede" text-anchor="end" font-weight="400"><tspan x="294" dy="0">Direct</tspan><tspan x="294" dy="17">authenticated</tspan><tspan x="294" dy="17">HTTPS</tspan></text><rect x="12" y="200" width="296" height="259" fill="none" stroke="#bfbfbf"/><text x="110" y="214" fill="#dedede" text-anchor="start" font-weight="700"><tspan x="110" dy="0">Operator-controlled</tspan><tspan x="110" dy="17">infrastructure</tspan></text><rect x="38" y="247" width="139" height="47" rx="4" fill="#222222" stroke="#dedede"/><text x="107.5" y="267" fill="#dedede" text-anchor="middle" font-weight="400" font-size="15"><tspan x="107.5" dy="0">Hub · Bun/Hono</tspan><tspan x="107.5" dy="17">Hub authentication</tspan></text><rect x="219" y="247" width="76" height="47" rx="4" fill="#222222" stroke="#dedede"/><text x="257" y="267" fill="#dedede" text-anchor="middle" font-weight="400"><tspan x="257" dy="0">SQLite</tspan><tspan x="257" dy="17">History</tspan></text><path d="M177 271H215" fill="none" stroke="#dedede" stroke-width="1.25" marker-end="url(#aurora-architecture-arrow)"/><path d="M107 294V332" fill="none" stroke="#dedede" stroke-width="1.25" marker-end="url(#aurora-architecture-arrow)"/><text x="119" y="319" fill="#bfbfbf" text-anchor="start" font-weight="400"><tspan x="119" dy="0">Socket.IO / RPC</tspan></text><rect x="38" y="335" width="139" height="35" rx="4" fill="#222222" stroke="#dedede"/><text x="107.5" y="357.5" fill="#dedede" text-anchor="middle" font-weight="400"><tspan x="107.5" dy="0">Runner</tspan></text><path d="M107 370V409" fill="none" stroke="#dedede" stroke-width="1.25" marker-end="url(#aurora-architecture-arrow)"/><text x="119" y="396" fill="#bfbfbf" text-anchor="start" font-weight="400"><tspan x="119" dy="0">JSON-line RPC</tspan></text><rect x="38" y="412" width="139" height="35" rx="4" fill="#222222" stroke="#dedede"/><text x="107.5" y="434.5" fill="#dedede" text-anchor="middle" font-weight="400"><tspan x="107.5" dy="0">Native Pi runtime</tspan></text><rect x="195" y="406" width="106" height="45" rx="4" fill="#222222" stroke="#dedede" stroke-dasharray="5 3"/><text x="248" y="425" fill="#dedede" text-anchor="middle" font-weight="400" font-size="15"><tspan x="248" dy="0">Workspace</tspan><tspan x="248" dy="17">tools · optional</tspan></text><path d="M177 429H191" fill="none" stroke="#dedede" stroke-width="1.25" stroke-dasharray="4 3" marker-end="url(#aurora-architecture-arrow)"/><text x="302" y="482" fill="#bfbfbf" text-anchor="end" font-weight="400"><tspan x="302" dy="0">External services</tspan></text><path d="M84 447V487H76V500" fill="none" stroke="#dedede" stroke-width="1.25" marker-end="url(#aurora-architecture-arrow)"/><path d="M138 447V491H236V500" fill="none" stroke="#dedede" stroke-width="1.25" stroke-dasharray="4 3" marker-end="url(#aurora-architecture-arrow)"/><rect x="14" y="502" width="132" height="45" rx="4" fill="#222222" stroke="#dedede"/><text x="80" y="529.5" fill="#dedede" text-anchor="middle" font-weight="400"><tspan x="80" dy="0">Model provider</tspan></text><rect x="166" y="502" width="140" height="45" rx="4" fill="#222222" stroke="#dedede" stroke-dasharray="5 3"/><text x="236" y="521" fill="#dedede" text-anchor="middle" font-weight="400"><tspan x="236" dy="0">Network tools</tspan><tspan x="236" dy="17">Optional</tspan></text></svg>
+    <ol><li>Android phone and tablet and an optional inherited web client send authenticated REST requests to the Hub over HTTPS. The Hub streams updates back over SSE. Optional Cloudflare Access protects ingress. The Hub still authenticates clients.</li><li>Within operator-controlled infrastructure, the Hub persists conversations in SQLite and talks to the registered Runner over Socket.IO/RPC.</li><li>The Runner uses JSON-line RPC to reach Pi. Pi can use workspace tools under the Runner account and send requests to a model provider or optional network tools outside that infrastructure.</li></ol>
+</figure>
+        
+        
+    </section>
+<section id="first-message-recovery" tabindex="-1">
+        <h2>First-message recovery</h2>
+        <p>A user can compose and stage attachments locally before a remote session exists. I added a New Chat flow that checks readiness and creates a session only when first send needs one.</p>
+<p>A missing acknowledgement leaves creation or delivery uncertain. Aurora retains the draft and exposes recovery so the user can inspect the outcome before retrying. Confirmed conversations can stream to Android and later be reopened from Hub history. Unsent drafts and local attachment grants stay on the device.</p>
+        <figure class="diagram" data-figure="aurora-first-message">
+    <figcaption>Compose locally, create on first send, and preserve uncertainty when acknowledgement is missing.</figcaption>
+    <svg class="technical-art" data-svg-prefix="aurora-first-message" viewBox="0 0 320 338" aria-hidden="true" focusable="false" font-family="Arial, sans-serif" font-size="16"><defs><marker id="aurora-first-message-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L7 4 1 7" fill="none" stroke="#dedede" stroke-width="1.25"/></marker></defs><rect width="320" height="338" fill="none"/><text x="160" y="22" fill="#bfbfbf" text-anchor="middle" font-weight="400"><tspan x="160" dy="0">On this device</tspan></text><rect x="77" y="32" width="166" height="34" rx="4" fill="#222222" stroke="#dedede"/><text x="160" y="54" fill="#dedede" text-anchor="middle" font-weight="400"><tspan x="160" dy="0">Local draft</tspan></text><path d="M160 66V78" fill="none" stroke="#dedede" stroke-width="1.25" marker-end="url(#aurora-first-message-arrow)"/><rect x="77" y="81" width="166" height="34" rx="4" fill="#222222" stroke="#dedede"/><text x="160" y="103" fill="#dedede" text-anchor="middle" font-weight="400"><tspan x="160" dy="0">Readiness check</tspan></text><path d="M160 115V128" fill="none" stroke="#dedede" stroke-width="1.25" marker-end="url(#aurora-first-message-arrow)"/><rect x="38" y="131" width="244" height="38" rx="4" fill="#222222" stroke="#dedede"/><text x="160" y="155" fill="#dedede" text-anchor="middle" font-weight="400"><tspan x="160" dy="0">Create session if needed / send</tspan></text><path d="M160 169V183H80V194" fill="none" stroke="#dedede" stroke-width="1.25" marker-end="url(#aurora-first-message-arrow)"/><path d="M160 183H240V194" fill="none" stroke="#ffffff" stroke-width="1.25" marker-end="url(#aurora-first-message-arrow)"/><text x="80" y="213" fill="#dedede" text-anchor="middle" font-weight="700"><tspan x="80" dy="0">Confirmed</tspan></text><text x="240" y="213" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="240" dy="0">Ambiguous</tspan></text><rect x="14" y="221" width="132" height="41" rx="4" fill="#222222" stroke="#dedede"/><text x="80" y="246.5" fill="#dedede" text-anchor="middle" font-weight="400"><tspan x="80" dy="0">Stream / render</tspan></text><rect x="174" y="221" width="132" height="41" rx="4" fill="#222222" stroke="#ffffff"/><text x="240" y="238" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="240" dy="0">Keep recovery</tspan><tspan x="240" dy="17">state</tspan></text><path d="M80 262V278" fill="none" stroke="#dedede" stroke-width="1.25" marker-end="url(#aurora-first-message-arrow)"/><path d="M240 262V278" fill="none" stroke="#ffffff" stroke-width="1.25" marker-end="url(#aurora-first-message-arrow)"/><rect x="14" y="282" width="132" height="42" rx="4" fill="#222222" stroke="#dedede"/><text x="80" y="308" fill="#dedede" text-anchor="middle" font-weight="400"><tspan x="80" dy="0">Hub history</tspan></text><rect x="174" y="282" width="132" height="42" rx="4" fill="#222222" stroke="#ffffff"/><text x="240" y="299.5" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="240" dy="0">Inspect before</tspan><tspan x="240" dy="17">retry</tspan></text></svg>
+    <ol><li>The draft starts on the device. First send checks readiness, creates a remote session if needed and attempts delivery.</li><li>A confirmed outcome leads to the conversation stream and Hub history.</li><li>An ambiguous outcome retains the recovery state. Inspect it before retrying a state-changing operation.</li></ol>
+</figure>
+        
+        
+    </section>
+<section id="model-configuration" tabindex="-1">
+        <h2>Model configuration</h2>
+        <p>I added a configuration transaction that uses provider-qualified model selection and verifies the effective model and reasoning effort against native Pi state. Message delivery stays closed while the change remains unverified.</p>
+<p>Hub and UI projections can lag behind the runtime. A bounded read-only check can reconcile some disagreements without replaying the mutation. Confirmation that native state matches the requested configuration reopens delivery. Unresolved disagreement stays visible with the gate closed. The personal setup exercised same-provider model switching.</p>
+        <figure class="diagram" data-figure="aurora-configuration">
+    <figcaption>Native Pi read-back determines whether Android can reopen message delivery.</figcaption>
+    <svg class="technical-art" data-svg-prefix="aurora-configuration" viewBox="0 0 320 352" aria-hidden="true" focusable="false" font-family="Arial, sans-serif" font-size="16"><defs><marker id="aurora-configuration-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L7 4 1 7" fill="none" stroke="#dedede" stroke-width="1.25"/></marker></defs><rect width="320" height="352" fill="none"/><rect x="44" y="10" width="232" height="30" rx="4" fill="#222222" stroke="#dedede"/><text x="160" y="30" fill="#dedede" text-anchor="middle" font-weight="400"><tspan x="160" dy="0">Provider + model + effort</tspan></text><path d="M160 40V52" fill="none" stroke="#dedede" stroke-width="1.25" marker-end="url(#aurora-configuration-arrow)"/><rect x="44" y="52" width="232" height="30" rx="4" fill="#222222" stroke="#dedede"/><text x="160" y="72" fill="#dedede" text-anchor="middle" font-weight="400"><tspan x="160" dy="0">Configuration transaction</tspan></text><path d="M160 82V94" fill="none" stroke="#dedede" stroke-width="1.25" marker-end="url(#aurora-configuration-arrow)"/><rect x="44" y="94" width="232" height="30" rx="4" fill="#222222" stroke="#dedede"/><text x="160" y="114" fill="#dedede" text-anchor="middle" font-weight="400"><tspan x="160" dy="0">Apply and read back Pi state</tspan></text><path d="M160 124V140" fill="none" stroke="#dedede" stroke-width="1.25" marker-end="url(#aurora-configuration-arrow)"/><rect x="24" y="140" width="272" height="38" rx="4" fill="#222222" stroke="#dedede"/><text x="160" y="164" fill="#dedede" text-anchor="middle" font-weight="400" font-size="15"><tspan x="160" dy="0">Effective Pi state matches requested?</tspan></text><path d="M160 178V184H81V192" fill="none" stroke="#dedede" stroke-width="1.25" marker-end="url(#aurora-configuration-arrow)"/><path d="M160 184H239V192" fill="none" stroke="#ffffff" stroke-width="1.25" marker-end="url(#aurora-configuration-arrow)"/><rect x="13" y="192" width="136" height="36" rx="4" fill="#222222" stroke="#dedede"/><text x="81" y="206.5" fill="#dedede" text-anchor="middle" font-weight="400" font-size="15"><tspan x="81" dy="0">Requested state</tspan><tspan x="81" dy="17">confirmed</tspan></text><rect x="171" y="192" width="136" height="36" rx="4" fill="#222222" stroke="#ffffff"/><text x="239" y="206.5" fill="#ffffff" text-anchor="middle" font-weight="700" font-size="15"><tspan x="239" dy="0">Unknown /</tspan><tspan x="239" dy="17">disagreement</tspan></text><path d="M81 228V240" fill="none" stroke="#dedede" stroke-width="1.25" marker-end="url(#aurora-configuration-arrow)"/><path d="M239 228V240" fill="none" stroke="#ffffff" stroke-width="1.25" marker-end="url(#aurora-configuration-arrow)"/><rect x="13" y="240" width="136" height="30" rx="4" fill="#222222" stroke="#dedede"/><text x="81" y="260" fill="#dedede" text-anchor="middle" font-weight="400" font-size="15"><tspan x="81" dy="0">Open delivery gate</tspan></text><rect x="171" y="240" width="136" height="30" rx="4" fill="#222222" stroke="#ffffff"/><text x="239" y="260" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="239" dy="0">Gate closed</tspan></text><rect x="13" y="284" width="136" height="54" rx="4" fill="#222222" stroke="#dedede" stroke-dasharray="5 3"/><text x="81" y="307.5" fill="#dedede" text-anchor="middle" font-weight="400" font-size="15"><tspan x="81" dy="0">Hub / UI projection</tspan><tspan x="81" dy="17">May lag</tspan></text><path d="M149 311H167" fill="none" stroke="#dedede" stroke-width="1.25" stroke-dasharray="4 3" marker-end="url(#aurora-configuration-arrow)"/><rect x="171" y="284" width="136" height="54" rx="4" fill="#222222" stroke="#dedede" stroke-dasharray="5 3"/><text x="239" y="299" fill="#dedede" text-anchor="middle" font-weight="400" font-size="15"><tspan x="239" dy="0">Read-only</tspan><tspan x="239" dy="17">reconciliation</tspan><tspan x="239" dy="17">native Pi read-back</tspan></text><path d="M239 338V344H6V159H24" fill="none" stroke="#dedede" stroke-width="1.25" stroke-dasharray="4 3" marker-end="url(#aurora-configuration-arrow)"/></svg>
+    <ol><li>The requested provider, model and effort enter a configuration transaction that applies and reads back effective Pi state.</li><li>A delayed Hub or UI projection can trigger bounded read-only reconciliation. It does not confer delivery authority.</li><li>Confirmed effective native state opens the delivery gate. Unknown or conflicting state leaves it closed for recovery.</li></ol>
+</figure>
+        
+        
+    </section>
+<section id="remote-access" tabindex="-1">
+        <h2>Remote access and trust</h2>
+        <p>I configured the personal deployment on operator-controlled infrastructure and added optional Cloudflare Access credentials scoped to the paired HTTPS origin. Edge access and the Hub’s own authentication remain separate. I also extended protected native launch and diagnostic sanitization.</p>
+<p>The Runner’s host account determines what the agent can read and execute. Choosing a workspace supplies context and grants no sandbox guarantee. External model providers and optional network tools may receive request data. Self-hosting describes the Hub, Runner and agent runtime. Model inference can take place with an external provider.</p>
+        
+        
+        
+    </section>
+<section id="verification" tabindex="-1">
+        <h2>Interface and verification</h2>
+        <p>I designed the derivative’s adaptive Compose experience so the transcript and composer can use different widths. The phone keeps compact reading and input, while tablet landscape gives the transcript more room and keeps the composer bounded.</p>
+<p>The personal release was accepted by the owner. The app suite included inherited and derivative tests. Separate staged-source work recorded focused component checks and selected builds. Physical-device acceptance applies to the personal release.</p>
+        
+        <p class="verification">The accepted personal release recorded 888 passing Android app JVM tests and owner acceptance on two physical devices, a phone and a tablet.</p>
+        <p>The published source revision passed GitHub CI for dependency installation, type checking, fixture regeneration without changes, and the web build.</p><p class="line-action"><a href="https://github.com/HariNyathani/aurora-assistant/actions/runs/46674127381">View source CI</a></p>
+        <h3 class="technology-heading">Technologies</h3><ul role="list" class="study-stack"><li>Kotlin</li><li>Jetpack Compose</li><li>TypeScript</li><li>Bun</li><li>SQLite</li><li>Pi RPC</li><li>REST/SSE</li><li>Cloudflare Access</li></ul>
+        
+    </section>
+<section id="attribution" tabindex="-1">
+        <h2>Attribution and availability</h2>
+        <p>Aurora is an independently maintained derivative of HAPI v0.36.7 (AGPL-3.0-only). HAPI supplies the platform foundations. The inherited CLI includes MIT-licensed Happy CLI code. Upstream and third-party notices remain applicable.</p>
+<p>My additions include the local draft and first-send recovery flow, the Android configuration transaction and delivery gate, origin-scoped edge credential support and adaptive Compose layouts. I extended inherited session reconciliation, Pi integration, native launch and diagnostics. Pi and optional research and memory tools are separately maintained integrations. I configured the personal infrastructure and prepared a separate source snapshot for publication.</p>
+<p>Cross-provider switching, network changes during an active response and full draft recovery after process loss remain outside the verified scope. The recovery design makes uncertain outcomes visible and offers no exactly-once delivery guarantee.</p>
+<p>Aurora’s source was published on December 1, 2026 under AGPL-3.0-only. Public availability is source-only.</p>
+        
+        
+        <p class="line-action"><a href="https://github.com/HariNyathani/aurora-assistant">View source</a></p><p class="line-action"><a href="https://github.com/tiann/hapi/tree/4e36c995d9fb7fa31d966503a038ebd9798d698f">View upstream HAPI v0.36.7</a></p>
+    </section>
+            
+            
+            <div class="article-actions">
+                
+                
+                <a href="/work/dsa/">DSA Accountability Platform</a>
+                <a class="read" href="/#work">Explore selected work<span class="page-mark" aria-hidden="true"></span></a>
+            </div>
+        </div>
+    </div>
+</article>
+    </main>
+    <footer class="colophon"><a href="/">Nyathani HariHaran</a><span class="meta">Applied AI &amp; Python engineering</span></footer>
+    <script type="module" src="/assets/home-9fe8a7708944e776.js"></script>
+</body>
+</html>

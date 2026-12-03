@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; script-src &#39;self&#39;; style-src &#39;self&#39;; font-src &#39;self&#39;; img-src &#39;self&#39;; connect-src &#39;none&#39;; base-uri &#39;none&#39;; object-src &#39;none&#39;; form-action &#39;none&#39;">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>DSA Accountability Platform — Nyathani HariHaran</title>
+    <meta name="description" content="A programming practice platform with separate catalog and review workflows.">
+    <link rel="canonical" href="https://dev.mytimer.in/work/dsa/">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://dev.mytimer.in/work/dsa/">
+    <meta property="og:title" content="DSA Accountability Platform — Nyathani HariHaran">
+    <meta property="og:description" content="A programming practice platform with separate catalog and review workflows.">
+    <meta property="og:image" content="https://dev.mytimer.in/assets/share-dsa-page-a7c364c188ba6f6e.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="DSA Accountability Platform — Nyathani HariHaran">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/assets/favicon-8c1974887ce8e1b3.svg" type="image/svg+xml">
+    <link rel="preload" href="/assets/instrument-serif-latin-5eb09b5ac0e28b67.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="stylesheet" href="/assets/site-38710f0fe5111a9e.css">
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead">
+        <a class="site-name" href="/"><span class="imprint" aria-hidden="true"><i></i><i></i><i></i></span><span>Nyathani HariHaran</span></a><p class="location">Hyderabad, India</p>
+        <nav aria-label="Main navigation"><ul>
+            <li><a href="/#work">Work</a></li>
+            <li><a href="/#experience">Experience</a></li>
+            <li><a href="/#contact">Contact</a></li>
+        </ul></nav>
+    </header>
+    <main id="main" tabindex="-1">
+<article class="study study-dsa">
+    <div class="study-intro">
+    <header class="article-mast">
+        <p class="kicker"><span class="dash" aria-hidden="true"></span>Case study · 2026</p>
+        <h1>DSA <span class="title-word">Account<wbr>ability</span> Platform</h1>
+        <p class="dek">Provide a shared path for logging programming practice from different clients.</p>
+        
+    </header>
+        <nav class="article-contents" aria-label="In this article">
+            <p class="contents-label">In this article</p>
+            <ul role="list"><li><a href="#logging">Shared logging</a></li><li><a href="#catalogs">Problem catalogs</a></li><li><a href="#review">Review workflows</a></li></ul>
+        </nav>
+    </div>
+    <div class="article-grid">
+        <div class="prose">
+            <section id="logging" tabindex="-1">
+        <h2>Shared logging</h2>
+        <p>Accept a practice log from a client, parse free text with regex and RapidFuzz, resolve the problem and save the log asynchronously through a Python and FastAPI backend backed by PostgreSQL on Supabase.</p>
+        
+        <figure class="diagram" data-figure="dsa-logging">
+    <figcaption>Three clients share one logging path</figcaption>
+    <svg class="technical-art" data-svg-prefix="dsa-logging" viewBox="0 0 320 270" aria-hidden="true" focusable="false" font-family="Arial, sans-serif" font-size="16"><defs><marker id="dsa-logging-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L7 4 1 7" fill="none" stroke="#dedede" stroke-width="1.25"/></marker></defs><rect width="320" height="270" fill="none"/><rect x="14" y="14" width="86" height="34" rx="4" fill="#222222" stroke="#dedede"/><text x="57" y="36" fill="#dedede" text-anchor="middle" font-weight="400"><tspan x="57" dy="0">Web</tspan></text><rect x="117" y="14" width="86" height="34" rx="4" fill="#222222" stroke="#dedede"/><text x="160" y="36" fill="#dedede" text-anchor="middle" font-weight="400"><tspan x="160" dy="0">Android</tspan></text><rect x="220" y="14" width="86" height="34" rx="4" fill="#222222" stroke="#dedede"/><text x="263" y="36" fill="#dedede" text-anchor="middle" font-weight="400" font-size="15"><tspan x="263" dy="0">Discord bot</tspan></text><path d="M57 48V69H263V48" fill="none" stroke="#dedede" stroke-width="1.25"/><path d="M160 48V92" fill="none" stroke="#dedede" stroke-width="1.25" marker-end="url(#dsa-logging-arrow)"/><rect x="31" y="96" width="258" height="39" rx="4" fill="#222222" stroke="#dedede"/><text x="160" y="120.5" fill="#dedede" text-anchor="middle" font-weight="400"><tspan x="160" dy="0">Parse log and resolve problem</tspan></text><path d="M160 135V154" fill="none" stroke="#dedede" stroke-width="1.25" marker-end="url(#dsa-logging-arrow)"/><rect x="31" y="158" width="258" height="39" rx="4" fill="#222222" stroke="#dedede"/><text x="160" y="182.5" fill="#dedede" text-anchor="middle" font-weight="400"><tspan x="160" dy="0">Shared Python / FastAPI backend</tspan></text><path d="M160 197V216" fill="none" stroke="#dedede" stroke-width="1.25" marker-end="url(#dsa-logging-arrow)"/><rect x="31" y="220" width="258" height="36" rx="4" fill="#222222" stroke="#ffffff"/><text x="160" y="243" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="160" dy="0">PostgreSQL persistence</tspan></text></svg>
+    <ol><li>A practice log can come from Web, Android or the Discord bot.</li><li>Parse the log and resolve which problem it describes.</li><li>The shared Python and FastAPI backend saves the result to PostgreSQL on Supabase.</li></ol>
+</figure>
+    </section>
+<section id="catalogs" tabindex="-1">
+        <h2>Problem catalogs</h2>
+        <p>Catalog integration is a separate workflow from logging.</p>
+        
+        <ul role="list"><li>LeetCode GraphQL</li><li>Codeforces REST</li></ul>
+    </section>
+<section id="review" tabindex="-1">
+        <h2>Review workflows</h2>
+        <p>Eligible LeetCode logs feed spaced repetition. Timezone reminders support review. Optional weekly Gemini insights run as a separate workflow.</p>
+        
+        <figure class="diagram" data-figure="dsa-review">
+    <figcaption>Catalog integrations and review workflows</figcaption>
+    <svg class="technical-art" data-svg-prefix="dsa-review" viewBox="0 0 320 270" aria-hidden="true" focusable="false" font-family="Arial, sans-serif" font-size="16"><defs><marker id="dsa-review-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L7 4 1 7" fill="none" stroke="#dedede" stroke-width="1.25"/></marker></defs><rect width="320" height="270" fill="none"/><text x="80" y="24" fill="#dedede" text-anchor="middle" font-weight="700" font-size="15"><tspan x="80" dy="0">Catalog integrations</tspan></text><text x="241" y="24" fill="#dedede" text-anchor="middle" font-weight="700" font-size="15"><tspan x="241" dy="0">Review and insights</tspan></text><path d="M160 14V258" stroke="#bfbfbf" stroke-dasharray="4 4"/><rect x="13" y="45" width="133" height="42" rx="4" fill="#222222" stroke="#dedede"/><text x="79.5" y="62.5" fill="#dedede" text-anchor="middle" font-weight="400"><tspan x="79.5" dy="0">LeetCode</tspan><tspan x="79.5" dy="17">GraphQL</tspan></text><rect x="13" y="108" width="133" height="42" rx="4" fill="#222222" stroke="#dedede"/><text x="79.5" y="134" fill="#dedede" text-anchor="middle" font-weight="400" font-size="15"><tspan x="79.5" dy="0">Codeforces REST</tspan></text><rect x="174" y="45" width="133" height="42" rx="4" fill="#222222" stroke="#dedede"/><text x="240.5" y="62.5" fill="#dedede" text-anchor="middle" font-weight="400"><tspan x="240.5" dy="0">Eligible</tspan><tspan x="240.5" dy="17">LeetCode logs</tspan></text><path d="M241 87V104" fill="none" stroke="#dedede" stroke-width="1.25" marker-end="url(#dsa-review-arrow)"/><rect x="174" y="108" width="133" height="42" rx="4" fill="#222222" stroke="#dedede"/><text x="240.5" y="134" fill="#dedede" text-anchor="middle" font-weight="400"><tspan x="240.5" dy="0">Spaced repetition</tspan></text><text x="240" y="173" fill="#bfbfbf" text-anchor="middle" font-weight="400"><tspan x="240" dy="0">Separate workflows</tspan></text><rect x="174" y="181" width="133" height="37" rx="4" fill="#222222" stroke="#dedede"/><text x="240.5" y="196" fill="#dedede" text-anchor="middle" font-weight="400" font-size="15"><tspan x="240.5" dy="0">Timezone</tspan><tspan x="240.5" dy="17">reminders</tspan></text><rect x="174" y="223" width="133" height="37" rx="4" fill="#222222" stroke="#dedede" stroke-dasharray="5 3"/><text x="240.5" y="238" fill="#dedede" text-anchor="middle" font-weight="400" font-size="15"><tspan x="240.5" dy="0">Weekly AI ·</tspan><tspan x="240.5" dy="17">optional</tspan></text></svg>
+    <ol><li>Problem catalog integrations use LeetCode GraphQL and Codeforces REST.</li><li>Eligible LeetCode logs feed spaced repetition.</li><li>Timezone reminders support review. Optional weekly Gemini insights run as a separate workflow.</li></ol>
+</figure>
+    </section>
+            <section><h2>Technologies</h2><ul role="list" class="study-stack"><li>Python</li><li>FastAPI</li><li>React</li><li>Flutter</li><li>PostgreSQL</li><li>Supabase</li><li>Discord.py</li></ul></section>
+            <section class="limits"><h2>Evidence boundaries</h2><ul role="list"><li>The public dashboard is the product artifact. The logging path is an explanatory sketch.</li><li>The public portfolio supplies no source repository, adoption count, throughput or latency for this project.</li></ul></section>
+            <div class="article-actions">
+                <a href="https://dsabot.in/">Open dashboard</a>
+                <a href="/work/aurora/">Aurora</a>
+                
+                <a class="read" href="/#work">Explore selected work<span class="page-mark" aria-hidden="true"></span></a>
+            </div>
+        </div>
+    </div>
+</article>
+    </main>
+    <footer class="colophon"><a href="/">Nyathani HariHaran</a><span class="meta">Applied AI &amp; Python engineering</span></footer>
+    <script type="module" src="/assets/home-9fe8a7708944e776.js"></script>
+</body>
+</html>
